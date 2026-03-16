@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Scope Readiness Checklist</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes confetti {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-100px) rotate(720deg); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 255, 0, 0); }
+    }
+    
+    .checkbox-pop { animation: pop 0.3s ease-out; }
+    .checkbox-shake { animation: shake 0.3s ease-out; }
+    .card-slide { animation: slideIn 0.4s ease-out forwards; }
+    .pulse-glow { animation: pulse 2s infinite; }
+    
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      animation: confetti 1s ease-out forwards;
+    }
+    
+    .custom-checkbox {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 3px solid #000;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+    
+    .custom-checkbox:checked {
+      background: #ffff00;
+      border-color: #000;
+    }
+    
+    .custom-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      font-weight: 800;
+      color: #000;
+    }
+    
+    .custom-checkbox:hover {
+      transform: scale(1.1);
+    }
+    
+    .progress-fill {
+      transition: width 0.5s ease-out;
+    }
+    
+    .item-checked .item-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-white overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full bg-gradient-to-b from-white to-gray-50 p-4 md:p-8">
+   <div id="checklist-container" class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-8">
+     <div class="inline-block bg-yellow-300 px-4 py-1 rounded-full mb-4">
+      <span class="text-black font-bold text-sm tracking-wide">FINAL CHECK</span>
+     </div>
+     <h1 id="main-title" class="text-3xl md:text-4xl font-extrabold text-black mb-2">Project Scope Readiness Checklist</h1>
+     <p id="subtitle" class="text-gray-600 font-medium">Check before you send</p>
+     <p class="text-gray-500 text-sm mt-2">Before you submit the Project Scope Proposal, review this checklist carefully. If you cannot check all of these boxes, your project scope is not ready for approval.</p>
+    </div><!-- Progress Bar -->
+    <div class="bg-white rounded-2xl p-4 shadow-lg mb-6 border-2 border-black">
+     <div class="flex items-center justify-between mb-2">
+      <span class="font-bold text-black">Progress</span> <span id="progress-text" class="font-bold text-black">0 / 8</span>
+     </div>
+     <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+      <div id="progress-bar" class="progress-fill h-full bg-yellow-300 rounded-full" style="width: 0%"></div>
+     </div>
+    </div><!-- Section 1: System Selection -->
+    <div class="bg-white rounded-3xl shadow-lg mb-6 overflow-hidden border-2 border-black card-slide" style="animation-delay: 0.1s">
+     <div class="bg-black text-white px-6 py-4">
+      <h2 class="font-bold text-lg flex items-center gap-3">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg> System Selection</h2>
+     </div>
+     <div class="p-6 space-y-4">
+      <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="0"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Can I clearly identify a real organization and one specific business system for analysis?</span> </label> <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="1"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Is the selected system observable, digital, and important enough to justify deeper analysis later?</span> </label>
+     </div>
+    </div><!-- Section 2: Problem and Scope Definition -->
+    <div class="bg-white rounded-3xl shadow-lg mb-6 overflow-hidden border-2 border-black card-slide" style="animation-delay: 0.2s">
+     <div class="bg-black text-white px-6 py-4">
+      <h2 class="font-bold text-lg flex items-center gap-3">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       </svg> Problem and Scope Definition</h2>
+     </div>
+     <div class="p-6 space-y-4">
+      <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="2"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Have I defined a clear business problem within the selected system instead of a broad goal or general weakness?</span> </label> <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="3"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Have I clearly set the workflow boundary by showing what is included in the project?</span> </label> <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="4"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Have I clearly stated what will remain outside the project scope?</span> </label>
+     </div>
+    </div><!-- Section 3: AI Fit and Proposal Readiness -->
+    <div class="bg-white rounded-3xl shadow-lg mb-6 overflow-hidden border-2 border-black card-slide" style="animation-delay: 0.3s">
+     <div class="bg-black text-white px-6 py-4">
+      <h2 class="font-bold text-lg flex items-center gap-3">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+       </svg> AI Fit and Proposal Readiness</h2>
+     </div>
+     <div class="p-6 space-y-4">
+      <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="5"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Can I show clear evidence that the selected system uses AI or data-driven decision logic?</span> </label> <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="6"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Have I explained how the current system appears to use AI or automation?</span> </label> <label class="flex items-start gap-4 cursor-pointer group checklist-item" data-index="7"> <input type="checkbox" class="custom-checkbox mt-1"> <span class="item-text text-black font-medium leading-relaxed">Have I selected one V2 pathway and justified why it fits the problem and system?</span> </label>
+     </div>
+    </div><!-- Status Banner -->
+    <div id="status-banner" class="bg-gray-100 rounded-2xl p-6 text-center mb-6 border-2 border-gray-300 transition-all duration-300">
+     <div id="status-icon" class="text-4xl mb-2">
+      📋
+     </div>
+     <p id="status-text" class="font-bold text-black text-lg">Complete all items to be ready!</p>
+    </div><!-- Reset Button --> <button id="reset-btn" class="w-full bg-white text-black font-bold py-3 px-6 rounded-2xl flex items-center justify-center gap-3 border-2 border-black hover:bg-gray-100 transition-all duration-200 active:scale-95">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+     </svg> Reset Checklist </button>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'Project Scope Readiness Checklist',
+      subtitle: 'Check before you send'
+    };
+    
+    const totalItems = 8;
+    let checkedItems = new Set();
+    
+    function updateProgress() {
+      const count = checkedItems.size;
+      const percentage = (count / totalItems) * 100;
+      
+      document.getElementById('progress-text').textContent = `${count} / ${totalItems}`;
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      
+      const statusBanner = document.getElementById('status-banner');
+      const statusIcon = document.getElementById('status-icon');
+      const statusText = document.getElementById('status-text');
+      
+      if (count === totalItems) {
+        statusBanner.className = 'bg-lime-100 rounded-2xl p-6 text-center mb-6 border-2 border-lime-500 transition-all duration-300';
+        statusIcon.textContent = '🎉';
+        statusText.textContent = 'You are READY to present!';
+        statusBanner.classList.add('pulse-glow');
+        createConfetti();
+      } else if (count >= totalItems * 0.75) {
+        statusBanner.className = 'bg-yellow-100 rounded-2xl p-6 text-center mb-6 border-2 border-yellow-400 transition-all duration-300';
+        statusIcon.textContent = '⚡';
+        statusText.textContent = 'Almost there! Just a few more items.';
+      } else if (count >= totalItems * 0.5) {
+        statusBanner.className = 'bg-blue-50 rounded-2xl p-6 text-center mb-6 border-2 border-blue-300 transition-all duration-300';
+        statusIcon.textContent = '💪';
+        statusText.textContent = 'Great progress! Keep going.';
+      } else {
+        statusBanner.className = 'bg-gray-100 rounded-2xl p-6 text-center mb-6 border-2 border-gray-300 transition-all duration-300';
+        statusIcon.textContent = '📋';
+        statusText.textContent = 'Complete all items to be ready!';
+      }
+    }
+    
+    function createConfetti() {
+      const colors = ['#ffff00', '#00ff00', '#000000', '#ffffff'];
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '50%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 1500);
+      }
+    }
+    
+    document.querySelectorAll('.checklist-item').forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      const index = item.dataset.index;
+      
+      checkbox.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          checkedItems.add(index);
+          checkbox.classList.add('checkbox-pop');
+          item.classList.add('item-checked');
+          setTimeout(() => checkbox.classList.remove('checkbox-pop'), 300);
+        } else {
+          checkedItems.delete(index);
+          checkbox.classList.add('checkbox-shake');
+          item.classList.remove('item-checked');
+          setTimeout(() => checkbox.classList.remove('checkbox-shake'), 300);
+        }
+        updateProgress();
+      });
+    });
+    
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      checkedItems.clear();
+      document.querySelectorAll('.checklist-item').forEach(item => {
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.checked = false;
+        item.classList.remove('item-checked');
+      });
+      updateProgress();
+    });
+    
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+          document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d3f30353050bc3d',t:'MTc3MjEwNjI0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
